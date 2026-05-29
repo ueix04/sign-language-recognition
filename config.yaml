@@ -1,0 +1,17 @@
+camera:
+  default_source: 0
+  width: 1280
+  height: 720
+
+runtime:
+  show_landmarks: true
+  show_fps: true
+  confidence_threshold: 0.6
+
+models:
+  alphabet:
+    weight_path: "models/CNN_model_alphabet_SIBI.pth"
+    labels_path: "labels/alphabet.json"
+  number:
+    weight_path: "models/CNN_model_number_SIBI.pth"
+    labels_path: "labels/number.json"

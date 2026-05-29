@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environment (project-level)
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Model weights (user downloads manually, too large for git)
+models/*.pth
+models/*.pt
+
+# Collected data / training artifacts
+*.xlsx
+*.csv
+
+# Config override (if user creates local overrides)
+config.local.yaml
