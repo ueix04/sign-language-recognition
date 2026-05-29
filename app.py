@@ -22,14 +22,12 @@ def _create_classifier(
     weight_path = str(Path(__file__).resolve().parent / model_cfg["weight_path"])
     labels_path = str(Path(__file__).resolve().parent / model_cfg["labels_path"])
     threshold = config["runtime"]["confidence_threshold"]
-    num_classes = 26 if mode == "alphabet" else 9
 
     try:
         return GestureClassifier(
             weight_path=weight_path,
             labels_path=labels_path,
             confidence_threshold=threshold,
-            num_classes=num_classes,
         )
     except FileNotFoundError as e:
         print(f"WARNING: Cannot load real model - {e}")

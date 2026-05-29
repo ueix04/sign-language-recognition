@@ -40,12 +40,11 @@ class GestureClassifier:
         weight_path: str | Path,
         labels_path: str | Path,
         confidence_threshold: float = 0.6,
-        num_classes: int = 26,
     ) -> None:
         self._labels = _load_labels(labels_path)
         self._threshold = confidence_threshold
         self._device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        self._model = CNNModel(num_classes=num_classes)
+        self._model = CNNModel(num_classes=26)
         weight_path = Path(weight_path)
         if not weight_path.exists():
             raise FileNotFoundError(f"Model weight not found: {weight_path}")
