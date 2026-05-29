@@ -141,7 +141,56 @@ python -m src.hand_detector
 
 ---
 
-## 6. 模块职责边界
+## 6. Git 工作流规范
+
+### 6.1 分支策略
+
+- **单人开发期间**：直接在 `master` / `main` 分支上工作，不创建特性分支
+- **多人协作后**：采用 `feature/xxx` → 合并到 `main`
+
+### 6.2 Commit 粒度（重要）
+
+| 粒度 | 频率 | 场景 |
+|------|------|------|
+| **commit** | **每个独立功能点/模块完成时** | `CameraStream.read()` 实现完就 commit，不要攒多个文件 |
+| **push** | **每 3~5 个 commit 或每天结束** | 批量推送，避免过于碎片化 |
+| **tag** | **每个版本里程碑** | `v0.1.0`, `v0.2.0`, `v0.3.0` |
+
+### 6.3 Commit 信息格式
+
+```
+<type>: <简短描述>
+```
+
+| type | 使用场景 |
+|------|---------|
+| `feat` | 新功能、新模块 |
+| `fix` | 修复 bug |
+| `refactor` | 重构，不改变外部行为 |
+| `docs` | 文档变更（README、AGENTS.md 等） |
+| `chore` | 构建、依赖、配置等杂项 |
+
+示例：
+```
+feat: add CameraStream with configurable resolution
+feat: implement HandDetector with MediaPipe integration
+fix: handle missing hand landmarks gracefully
+refactor: extract landmark normalization to utils
+docs: update README with FAQ section
+chore: update requirements.txt package versions
+```
+
+### 6.4 硬性规则
+
+1. **每个 commit 必须可运行**（语法正确、不直接崩溃）— 禁止 commit 不可运行的中间态
+2. **禁止攒 10+ 个文件一次性 commit** — 不好回滚，看不出每步做了什么
+3. **模型权重文件（`*.pth`）不进版本控制** — 已在 `.gitignore` 中排除
+4. **首次 commit 后立即推送到远程**，避免本地丢失
+5. **`PLAN.md` 的进度更新必须作为独立 commit**，不混入代码变更
+
+---
+
+## 7. 模块职责边界
 
 | 模块 | 文件 | 类的职责 | 不允许做的事 |
 |------|------|---------|-------------|
@@ -154,11 +203,11 @@ python -m src.hand_detector
 
 ---
 
-## 7. 参考项目复用指引
+## 8. 参考项目复用指引
 
 本项目参考 [MonzerDev/Real-Time-Sign-Language-Recognition](https://github.com/MonzerDev/Real-Time-Sign-Language-Recognition)，复用规则如下：
 
-### 7.1 复用内容
+### 8.1 复用内容
 
 | 组件 | 来源 | 复用方式 |
 |------|------|---------|
@@ -166,7 +215,7 @@ python -m src.hand_detector
 | 关键点归一化逻辑 | 参考项目 `realTime.py` 第 80-93 行 | Min-Max 平移归一化（减去各轴最小值） |
 | 预训练权重 | 参考项目 Release | 用户自行下载放入 `models/` |
 
-### 7.2 不复用的内容（必须重写）
+### 8.2 不复用的内容（必须重写）
 
 | 原文件 | 原因 | 替代方案 |
 |--------|------|---------|
@@ -177,7 +226,7 @@ python -m src.hand_detector
 
 ---
 
-## 8. 禁止事项（HARD BLOCKS）
+## 9. 禁止事项（HARD BLOCKS）
 
 ### 🔴 代码层面
 
@@ -204,7 +253,7 @@ python -m src.hand_detector
 
 ---
 
-## 9. 边界情况处理规范
+## 10. 边界情况处理规范
 
 | 场景 | 预期行为 |
 |------|---------|
@@ -219,7 +268,7 @@ python -m src.hand_detector
 
 ---
 
-## 10. 版本规划路线
+## 11. 版本规划路线
 
 ```
 v0.1 MVP       摄像头 + MediaPipe 检测 + MockClassifier + 窗口显示
@@ -233,7 +282,7 @@ v0.4 可扩展    数据采集脚本 + 训练脚本 + 自定义分类器
 
 ---
 
-## 11. 风险点提醒
+## 12. 风险点提醒
 
 1. **模型结构不匹配**：参考项目的 `.pth` 权重依赖特定的 CNNModel 网络结构。如果未来替换模型，必须确保网络定义与权重匹配，否则 `torch.load()` 会失败。
 2. **数据集差异**：不同数据集（SIBI、ASL 等）的标签映射不同。加载权重时务必核对 `labels/*.json` 与训练时的类别顺序一致。
