@@ -17,11 +17,11 @@
 | 🏗️ Phase 1 — 项目初始化 | 🟢 已完成 | 100% | 2026-05-30 |
 | 🎥 Phase 2 — 摄像头模块 | 🟢 已完成 | 100% | 2026-05-30 |
 | ✋ Phase 3 — 手部检测模块 | 🟢 已完成 | 100% | 2026-05-30 |
-| 🧠 Phase 4 — 分类器模块（含CNN模型） | 🔴 待开始 | 0% | - |
-| 📊 Phase 5 — 可视化模块 | 🔴 待开始 | 0% | - |
-| ⚙️ Phase 6 — 配置加载模块 | 🔴 待开始 | 0% | - |
-| 🔁 Phase 7 — 主循环入口 (app.py) | 🔴 待开始 | 0% | - |
-| 📝 Phase 8 — 标签文件 & 模型资源 | 🔴 待开始 | 0% | - |
+| 🧠 Phase 4 — 分类器模块（含CNN模型） | 🟢 已完成 | 100% | 2026-05-30 |
+| 📊 Phase 5 — 可视化模块 | 🟢 已完成 | 100% | 2026-05-30 |
+| ⚙️ Phase 6 — 配置加载模块 | 🟢 已完成 | 100% | 2026-05-30 |
+| 🔁 Phase 7 — 主循环入口 (app.py) | 🟢 已完成 | 100% | 2026-05-30 |
+| 📝 Phase 8 — 标签文件 & 模型资源 | 🟢 已完成 | 100% | 2026-05-30 |
 | 📖 Phase 9 — README & 文档 | 🔴 待开始 | 0% | - |
 | 🧪 Phase 10 — v0.1 MVP 集成测试 | 🔴 待开始 | 0% | - |
 | 🔌 Phase 11 — v0.2 真实模型接入 | 🔴 待开始 | 0% | - |
@@ -83,14 +83,13 @@
 
 | # | 任务 | 状态 | 完成日期 | 备注/问题 |
 |---|:----|:----:|:--------:|:----------|
-| 4.1 | 从参考项目复制 `CNNModel.py`（Conv1d 架构，输入63维→26类） | 🔴 待开始 | - | |
-| 4.2 | 适配 CNNModel 支持 alphabet(26类) 和 number(9类) 两种输出 | 🔴 待开始 | - | |
-| 4.3 | 实现 `GestureClassifier.__init__(weight_path, labels_path, confidence_threshold)` | 🔴 待开始 | - | |
-| 4.4 | 实现 `GestureClassifier.predict(landmarks)` → `{label, confidence, is_confident}` | 🔴 待开始 | - | |
-| 4.5 | 实现 `MockClassifier`（模型加载失败时降级使用，返回随机猜测） | 🔴 待开始 | - | |
-| 4.6 | 关键点预处理封装：63维向量组装 + reshape 为 (batch, 63, 1) | 🔴 待开始 | - | |
-| 4.7 | 置信度阈值过滤（`< 0.6` 返回 `Unknown`） | 🔴 待开始 | - | |
-| 4.8 | **验证**: 加载 MockClassifier 能返回合法预测结果 | 🔴 待开始 | - | |
+| 4.1 | 创建 `CNNModel.py`（Conv1d 架构，63维→num_classes） | 🟢 已完成 | 2026-05-30 | 支持 num_classes 参数 |
+| 4.2 | 创建 `classifier.py`: GestureClassifier + MockClassifier | 🟢 已完成 | 2026-05-30 | 可处理 alphabet(26) 和 number(9) 双模式 |
+| 4.3 | GestureClassifier: 模型加载、标签映射、predict(landmarks) | 🟢 已完成 | 2026-05-30 | 权重文件不存在时抛出 FileNotFoundError |
+| 4.4 | MockClassifier: 模型加载失败降级路径 | 🟢 已完成 | 2026-05-30 | app.py 自动降级 |
+| 4.5 | 63维归一化关键点 → (1, 63, 1) tensor 预处理 | 🟢 已完成 | 2026-05-30 | _preprocess_landmarks() |
+| 4.6 | 置信度阈值过滤（`< 0.6` 返回 `Unknown`） | 🟢 已完成 | 2026-05-30 | 在 GestureClassifier/MockClassifier 内部处理 |
+| 4.7 | **验证**: MockClassifier 返回合法预测结果 | ✅ 已验证通过 | 2026-05-30 | label, confidence, is_confident 结构完整 |
 
 ---
 
@@ -144,10 +143,10 @@
 
 | # | 任务 | 状态 | 完成日期 | 备注/问题 |
 |---|:----|:----:|:--------:|:----------|
-| 8.1 | 创建 `labels/alphabet.json`（0→A, 1→B, ..., 25→Z） | 🔴 待开始 | - | |
-| 8.2 | 创建 `labels/number.json`（0→0, 1→1, ..., 9→9） | 🔴 待开始 | - | |
-| 8.3 | 创建 `scripts/download_models.md`（说明从参考项目 Release 下载 .pth 文件） | 🔴 待开始 | - | |
-| 8.4 | 创建 `scripts/test_camera.py`（独立摄像头测试脚本，验证环境） | 🔴 待开始 | - | |
+| 8.1 | 创建 `labels/alphabet.json`（0→A, 1→B, ..., 25→Z） | 🟢 已完成 | 2026-05-30 | |
+| 8.2 | 创建 `labels/number.json`（0→0, 1→1, ..., 9→9） | 🟢 已完成 | 2026-05-30 | |
+| 8.3 | 创建 `scripts/download_models.md`（说明从参考项目 Release 下载 .pth 文件） | 🟢 已完成 | 2026-05-30 | |
+| 8.4 | 创建 `scripts/test_camera.py`（独立摄像头测试脚本，验证环境） | 🟢 已完成 | 2026-05-30 | |
 
 ---
 
