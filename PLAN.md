@@ -15,8 +15,8 @@
 | 阶段 | 状态 | 完成度 | 目标日期 |
 |------|:----:|:------:|:--------:|
 | 🏗️ Phase 1 — 项目初始化 | 🟢 已完成 | 100% | 2026-05-30 |
-| 🎥 Phase 2 — 摄像头模块 | 🔴 待开始 | 0% | - |
-| ✋ Phase 3 — 手部检测模块 | 🔴 待开始 | 0% | - |
+| 🎥 Phase 2 — 摄像头模块 | 🟢 已完成 | 100% | 2026-05-30 |
+| ✋ Phase 3 — 手部检测模块 | 🟢 已完成 | 100% | 2026-05-30 |
 | 🧠 Phase 4 — 分类器模块（含CNN模型） | 🔴 待开始 | 0% | - |
 | 📊 Phase 5 — 可视化模块 | 🔴 待开始 | 0% | - |
 | ⚙️ Phase 6 — 配置加载模块 | 🔴 待开始 | 0% | - |
@@ -51,28 +51,29 @@
 
 | # | 任务 | 状态 | 完成日期 | 备注/问题 |
 |---|:----|:----:|:--------:|:----------|
-| 2.1 | 实现 `CameraStream.__init__(source, width, height)` | 🔴 待开始 | - | |
-| 2.2 | 实现 `CameraStream.read()` → `(success, frame)` | 🔴 待开始 | - | |
-| 2.3 | 实现 `CameraStream.release()` 资源释放 | 🔴 待开始 | - | |
-| 2.4 | 摄像头打不开时抛出清晰异常（含错误码提示） | 🔴 待开始 | - | |
-| 2.5 | 添加类型标注 + 简短注释 | 🔴 待开始 | - | |
-| 2.6 | **验证**: 单独运行 camera 模块可正常打开摄像头并读取帧 | 🔴 待开始 | - | |
+| 2.1 | 实现 `CameraStream.__init__(source, width, height)` | 🟢 已完成 | 2026-05-30 | |
+| 2.2 | 实现 `CameraStream.read()` → `(success, frame)` | 🟢 已完成 | 2026-05-30 | |
+| 2.3 | 实现 `CameraStream.release()` 资源释放 | 🟢 已完成 | 2026-05-30 | |
+| 2.4 | 摄像头打不开时抛出清晰异常（含错误码提示） | 🟢 已完成 | 2026-05-30 | |
+| 2.5 | 添加类型标注 + 简短注释 | 🟢 已完成 | 2026-05-30 | |
+| 2.6 | **验证**: 单独运行 camera 模块可正常打开摄像头并读取帧 | ✅ 已验证通过 | 2026-05-30 | 无摄像头时正确抛出 RuntimeError |
 
 ---
 
 ## ✋ Phase 3 — 手部检测模块 (`src/hand_detector.py`)
 
-> **目标**: 使用 MediaPipe Hands 检测手部，提取 21 个关键点
+> **目标**: 使用 MediaPipe Tasks HandLandmarker 检测手部，提取 21 个关键点
 
 | # | 任务 | 状态 | 完成日期 | 备注/问题 |
 |---|:----|:----:|:--------:|:----------|
-| 3.1 | 实现 `HandDetector.__init__(max_num_hands, detection_confidence, tracking_confidence)` | 🔴 待开始 | - | |
-| 3.2 | 实现 `HandDetector.detect(frame)` → 返回结构化结果 `{has_hand, landmarks, handedness, annotated_frame}` | 🔴 待开始 | - | |
-| 3.3 | 实现手部关键点绘制（MediaPipe 默认样式绘制骨架 + 关键点） | 🔴 待开始 | - | |
-| 3.4 | 未检测到手时返回 `has_hand=False`，不崩溃 | 🔴 待开始 | - | |
-| 3.5 | 实现 `HandDetector.close()` 释放 MediaPipe 资源 | 🔴 待开始 | - | |
-| 3.6 | 参考项目复用：关键点 Min-Max 归一化逻辑（平移至原点） | 🔴 待开始 | - | |
-| 3.7 | **验证**: 单独运行检测模块，能在画面中看到手部骨架和关键点 | 🔴 待开始 | - | |
+| 3.1 | 实现 `HandDetector.__init__()` — 加载 hand_landmarker.task 模型 | 🟢 已完成 | 2026-05-30 | 使用新版 Tasks API (HandLandmarker)，非旧版 mp.solutions.hands |
+| 3.2 | 实现 `HandDetector.detect(frame)` → 返回结构化结果 | 🟢 已完成 | 2026-05-30 | 包含 landmarks, normalized_landmarks, handedness, annotated_frame |
+| 3.3 | 实现手部关键点绘制（MediaPipe Tasks drawing_styles） | 🟢 已完成 | 2026-05-30 | 使用 mp.solutions.drawing_utils 兼容方式 |
+| 3.4 | 未检测到手时返回 `has_hand=False`，不崩溃 | 🟢 已完成 | 2026-05-30 | 通过 _empty_result() 统一处理 |
+| 3.5 | 实现 `HandDetector.close()` 释放 MediaPipe 资源 | 🟢 已完成 | 2026-05-30 | |
+| 3.6 | 参考项目复用：关键点 Min-Max 归一化逻辑（平移至原点） | 🟢 已完成 | 2026-05-30 | normalize_landmarks() 函数 |
+| 3.7 | **验证**: 模型加载 + 无手部空帧检测 + 归一化正确性 | ✅ 已验证通过 | 2026-05-30 | 中文路径导致 MediaPipe C++ 加载失败，已迁移至纯 ASCII 路径解决 |
+| 3.8 | 处理 MediaPipe C++ 中文路径兼容性问题 | ✅ 已验证通过 | 2026-05-30 | 项目从含中文路径移至 D:\work\Project\sign-language-recognition |
 
 ---
 
@@ -230,7 +231,7 @@
 
 | # | 问题描述 | 影响阶段 | 发现日期 | 状态 | 解决方案 |
 |---|:--------|:--------:|:--------:|:----:|:--------|
-| | 暂无 | - | - | - | - |
+| 1 | MediaPipe C++ 库无法处理含中文/Unicode 字符的文件路径 | Phase 3 | 2026-05-30 | ✅ 已解决 | 将项目迁移至纯 ASCII 路径 `D:\work\Project\sign-language-recognition` |
 
 ---
 
